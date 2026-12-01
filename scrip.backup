@@ -1,0 +1,1298 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict XfVIN0eeUeuzeLwcq0qXrSJBmeTi0haFH2dXCWmntuvBDqaHoiSsKKb4lyhzlDb
+
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
+
+-- Started on 2026-11-29 22:00:33
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 6 (class 2615 OID 16653)
+-- Name: ECOWARRIORS; Type: SCHEMA; Schema: -; Owner: postgres
+--
+
+CREATE SCHEMA "ECOWARRIORS";
+
+
+ALTER SCHEMA "ECOWARRIORS" OWNER TO postgres;
+
+--
+-- TOC entry 898 (class 1247 OID 16655)
+-- Name: progreso_leccion_estado_t; Type: TYPE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TYPE "ECOWARRIORS".progreso_leccion_estado_t AS ENUM (
+    'Bloqueado',
+    'Disponible',
+    'Completada'
+);
+
+
+ALTER TYPE "ECOWARRIORS".progreso_leccion_estado_t OWNER TO postgres;
+
+--
+-- TOC entry 901 (class 1247 OID 16662)
+-- Name: progreso_nivel_estado_t; Type: TYPE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TYPE "ECOWARRIORS".progreso_nivel_estado_t AS ENUM (
+    'Bloqueado',
+    'Disponible',
+    'Completado'
+);
+
+
+ALTER TYPE "ECOWARRIORS".progreso_nivel_estado_t OWNER TO postgres;
+
+--
+-- TOC entry 904 (class 1247 OID 16670)
+-- Name: reto_diario_estado_t; Type: TYPE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TYPE "ECOWARRIORS".reto_diario_estado_t AS ENUM (
+    'Pendiente',
+    'Completado'
+);
+
+
+ALTER TYPE "ECOWARRIORS".reto_diario_estado_t OWNER TO postgres;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 226 (class 1259 OID 16675)
+-- Name: contenedor; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".contenedor (
+    id_contenedor integer NOT NULL,
+    nombre character varying NOT NULL,
+    descripcion text
+);
+
+
+ALTER TABLE "ECOWARRIORS".contenedor OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 16682)
+-- Name: contenedor_id_contenedor_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".contenedor_id_contenedor_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".contenedor_id_contenedor_seq OWNER TO postgres;
+
+--
+-- TOC entry 5122 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: contenedor_id_contenedor_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".contenedor_id_contenedor_seq OWNED BY "ECOWARRIORS".contenedor.id_contenedor;
+
+
+--
+-- TOC entry 228 (class 1259 OID 16683)
+-- Name: evaluacion; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".evaluacion (
+    id_evaluacion integer NOT NULL,
+    nombre character varying NOT NULL,
+    descripcion text,
+    puntaje_minimo numeric DEFAULT 60.00 NOT NULL,
+    id_modulo integer NOT NULL
+);
+
+
+ALTER TABLE "ECOWARRIORS".evaluacion OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 16693)
+-- Name: evaluacion_id_evaluacion_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".evaluacion_id_evaluacion_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".evaluacion_id_evaluacion_seq OWNER TO postgres;
+
+--
+-- TOC entry 5123 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: evaluacion_id_evaluacion_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".evaluacion_id_evaluacion_seq OWNED BY "ECOWARRIORS".evaluacion.id_evaluacion;
+
+
+--
+-- TOC entry 230 (class 1259 OID 16694)
+-- Name: leccion; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".leccion (
+    id_leccion integer NOT NULL,
+    titulo character varying NOT NULL,
+    contenido text,
+    orden integer NOT NULL,
+    id_nivel integer NOT NULL
+);
+
+
+ALTER TABLE "ECOWARRIORS".leccion OWNER TO postgres;
+
+--
+-- TOC entry 231 (class 1259 OID 16703)
+-- Name: leccion_id_leccion_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".leccion_id_leccion_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".leccion_id_leccion_seq OWNER TO postgres;
+
+--
+-- TOC entry 5124 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: leccion_id_leccion_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".leccion_id_leccion_seq OWNED BY "ECOWARRIORS".leccion.id_leccion;
+
+
+--
+-- TOC entry 232 (class 1259 OID 16704)
+-- Name: modulo; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".modulo (
+    id_modulo integer NOT NULL,
+    nombre_modulo character varying NOT NULL,
+    descripcion text,
+    orden integer NOT NULL
+);
+
+
+ALTER TABLE "ECOWARRIORS".modulo OWNER TO postgres;
+
+--
+-- TOC entry 233 (class 1259 OID 16712)
+-- Name: modulo_id_modulo_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".modulo_id_modulo_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".modulo_id_modulo_seq OWNER TO postgres;
+
+--
+-- TOC entry 5125 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: modulo_id_modulo_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".modulo_id_modulo_seq OWNED BY "ECOWARRIORS".modulo.id_modulo;
+
+
+--
+-- TOC entry 234 (class 1259 OID 16713)
+-- Name: nivel; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".nivel (
+    id_nivel integer NOT NULL,
+    nombre_nivel character varying NOT NULL,
+    numero_nivel integer NOT NULL,
+    id_modulo integer NOT NULL
+);
+
+
+ALTER TABLE "ECOWARRIORS".nivel OWNER TO postgres;
+
+--
+-- TOC entry 235 (class 1259 OID 16722)
+-- Name: nivel_id_nivel_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".nivel_id_nivel_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".nivel_id_nivel_seq OWNER TO postgres;
+
+--
+-- TOC entry 5126 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: nivel_id_nivel_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".nivel_id_nivel_seq OWNED BY "ECOWARRIORS".nivel.id_nivel;
+
+
+--
+-- TOC entry 236 (class 1259 OID 16723)
+-- Name: progreso_leccion; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".progreso_leccion (
+    id_progreso integer NOT NULL,
+    id_usuario integer NOT NULL,
+    id_leccion integer NOT NULL,
+    estado "ECOWARRIORS".progreso_leccion_estado_t DEFAULT 'Disponible'::"ECOWARRIORS".progreso_leccion_estado_t NOT NULL,
+    fecha_inicio timestamp with time zone,
+    fecha_completado timestamp with time zone
+);
+
+
+ALTER TABLE "ECOWARRIORS".progreso_leccion OWNER TO postgres;
+
+--
+-- TOC entry 237 (class 1259 OID 16731)
+-- Name: progreso_leccion_id_progreso_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".progreso_leccion_id_progreso_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".progreso_leccion_id_progreso_seq OWNER TO postgres;
+
+--
+-- TOC entry 5127 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: progreso_leccion_id_progreso_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".progreso_leccion_id_progreso_seq OWNED BY "ECOWARRIORS".progreso_leccion.id_progreso;
+
+
+--
+-- TOC entry 238 (class 1259 OID 16732)
+-- Name: progreso_nivel; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".progreso_nivel (
+    id_progreso integer NOT NULL,
+    id_usuario integer NOT NULL,
+    id_nivel integer NOT NULL,
+    estado "ECOWARRIORS".progreso_nivel_estado_t DEFAULT 'Disponible'::"ECOWARRIORS".progreso_nivel_estado_t NOT NULL,
+    fecha_inicio timestamp with time zone,
+    fecha_completado timestamp with time zone
+);
+
+
+ALTER TABLE "ECOWARRIORS".progreso_nivel OWNER TO postgres;
+
+--
+-- TOC entry 239 (class 1259 OID 16740)
+-- Name: progreso_nivel_id_progreso_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".progreso_nivel_id_progreso_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".progreso_nivel_id_progreso_seq OWNER TO postgres;
+
+--
+-- TOC entry 5128 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: progreso_nivel_id_progreso_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".progreso_nivel_id_progreso_seq OWNED BY "ECOWARRIORS".progreso_nivel.id_progreso;
+
+
+--
+-- TOC entry 240 (class 1259 OID 16741)
+-- Name: residuo; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".residuo (
+    id_residuo integer NOT NULL,
+    nombre character varying NOT NULL,
+    descripcion text,
+    id_contenedor integer NOT NULL,
+    id_leccion integer
+);
+
+
+ALTER TABLE "ECOWARRIORS".residuo OWNER TO postgres;
+
+--
+-- TOC entry 241 (class 1259 OID 16749)
+-- Name: residuo_id_residuo_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".residuo_id_residuo_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".residuo_id_residuo_seq OWNER TO postgres;
+
+--
+-- TOC entry 5129 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: residuo_id_residuo_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".residuo_id_residuo_seq OWNED BY "ECOWARRIORS".residuo.id_residuo;
+
+
+--
+-- TOC entry 242 (class 1259 OID 16750)
+-- Name: resultado_evaluacion; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".resultado_evaluacion (
+    id_resultado integer NOT NULL,
+    id_usuario integer NOT NULL,
+    id_evaluacion integer NOT NULL,
+    puntaje numeric NOT NULL,
+    fecha_presentacion timestamp with time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE "ECOWARRIORS".resultado_evaluacion OWNER TO postgres;
+
+--
+-- TOC entry 243 (class 1259 OID 16760)
+-- Name: resultado_evaluacion_id_resultado_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".resultado_evaluacion_id_resultado_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".resultado_evaluacion_id_resultado_seq OWNER TO postgres;
+
+--
+-- TOC entry 5130 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: resultado_evaluacion_id_resultado_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".resultado_evaluacion_id_resultado_seq OWNED BY "ECOWARRIORS".resultado_evaluacion.id_resultado;
+
+
+--
+-- TOC entry 244 (class 1259 OID 16761)
+-- Name: reto_diario; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".reto_diario (
+    id_reto integer NOT NULL,
+    id_usuario integer NOT NULL,
+    fecha date NOT NULL,
+    respuestas_correctas integer DEFAULT 0 NOT NULL,
+    respuestas_incorrectas integer DEFAULT 0 NOT NULL,
+    puntos_obtenidos integer DEFAULT 0 NOT NULL,
+    estado "ECOWARRIORS".reto_diario_estado_t DEFAULT 'Pendiente'::"ECOWARRIORS".reto_diario_estado_t NOT NULL
+);
+
+
+ALTER TABLE "ECOWARRIORS".reto_diario OWNER TO postgres;
+
+--
+-- TOC entry 245 (class 1259 OID 16775)
+-- Name: reto_diario_id_reto_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".reto_diario_id_reto_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".reto_diario_id_reto_seq OWNER TO postgres;
+
+--
+-- TOC entry 5131 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: reto_diario_id_reto_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".reto_diario_id_reto_seq OWNED BY "ECOWARRIORS".reto_diario.id_reto;
+
+
+--
+-- TOC entry 246 (class 1259 OID 16776)
+-- Name: rol; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".rol (
+    id_rol integer NOT NULL,
+    nombre_rol character varying NOT NULL,
+    descripcion character varying
+);
+
+
+ALTER TABLE "ECOWARRIORS".rol OWNER TO postgres;
+
+--
+-- TOC entry 247 (class 1259 OID 16783)
+-- Name: rol_id_rol_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".rol_id_rol_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".rol_id_rol_seq OWNER TO postgres;
+
+--
+-- TOC entry 5132 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: rol_id_rol_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".rol_id_rol_seq OWNED BY "ECOWARRIORS".rol.id_rol;
+
+
+--
+-- TOC entry 248 (class 1259 OID 16784)
+-- Name: usuario; Type: TABLE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE TABLE "ECOWARRIORS".usuario (
+    id_usuario integer NOT NULL,
+    nombre character varying NOT NULL,
+    correo character varying NOT NULL,
+    contrasena character varying NOT NULL,
+    puntos integer DEFAULT 0 NOT NULL,
+    fecha_registro timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    id_rol integer
+);
+
+
+ALTER TABLE "ECOWARRIORS".usuario OWNER TO postgres;
+
+--
+-- TOC entry 249 (class 1259 OID 16796)
+-- Name: usuario_id_usuario_seq; Type: SEQUENCE; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE SEQUENCE "ECOWARRIORS".usuario_id_usuario_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE "ECOWARRIORS".usuario_id_usuario_seq OWNER TO postgres;
+
+--
+-- TOC entry 5133 (class 0 OID 0)
+-- Dependencies: 249
+-- Name: usuario_id_usuario_seq; Type: SEQUENCE OWNED BY; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER SEQUENCE "ECOWARRIORS".usuario_id_usuario_seq OWNED BY "ECOWARRIORS".usuario.id_usuario;
+
+
+--
+-- TOC entry 4865 (class 2604 OID 16797)
+-- Name: contenedor id_contenedor; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".contenedor ALTER COLUMN id_contenedor SET DEFAULT nextval('"ECOWARRIORS".contenedor_id_contenedor_seq'::regclass);
+
+
+--
+-- TOC entry 4866 (class 2604 OID 16798)
+-- Name: evaluacion id_evaluacion; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".evaluacion ALTER COLUMN id_evaluacion SET DEFAULT nextval('"ECOWARRIORS".evaluacion_id_evaluacion_seq'::regclass);
+
+
+--
+-- TOC entry 4868 (class 2604 OID 16799)
+-- Name: leccion id_leccion; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".leccion ALTER COLUMN id_leccion SET DEFAULT nextval('"ECOWARRIORS".leccion_id_leccion_seq'::regclass);
+
+
+--
+-- TOC entry 4869 (class 2604 OID 16800)
+-- Name: modulo id_modulo; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".modulo ALTER COLUMN id_modulo SET DEFAULT nextval('"ECOWARRIORS".modulo_id_modulo_seq'::regclass);
+
+
+--
+-- TOC entry 4870 (class 2604 OID 16801)
+-- Name: nivel id_nivel; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".nivel ALTER COLUMN id_nivel SET DEFAULT nextval('"ECOWARRIORS".nivel_id_nivel_seq'::regclass);
+
+
+--
+-- TOC entry 4871 (class 2604 OID 16802)
+-- Name: progreso_leccion id_progreso; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_leccion ALTER COLUMN id_progreso SET DEFAULT nextval('"ECOWARRIORS".progreso_leccion_id_progreso_seq'::regclass);
+
+
+--
+-- TOC entry 4873 (class 2604 OID 16803)
+-- Name: progreso_nivel id_progreso; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_nivel ALTER COLUMN id_progreso SET DEFAULT nextval('"ECOWARRIORS".progreso_nivel_id_progreso_seq'::regclass);
+
+
+--
+-- TOC entry 4875 (class 2604 OID 16804)
+-- Name: residuo id_residuo; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".residuo ALTER COLUMN id_residuo SET DEFAULT nextval('"ECOWARRIORS".residuo_id_residuo_seq'::regclass);
+
+
+--
+-- TOC entry 4876 (class 2604 OID 16805)
+-- Name: resultado_evaluacion id_resultado; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".resultado_evaluacion ALTER COLUMN id_resultado SET DEFAULT nextval('"ECOWARRIORS".resultado_evaluacion_id_resultado_seq'::regclass);
+
+
+--
+-- TOC entry 4878 (class 2604 OID 16806)
+-- Name: reto_diario id_reto; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".reto_diario ALTER COLUMN id_reto SET DEFAULT nextval('"ECOWARRIORS".reto_diario_id_reto_seq'::regclass);
+
+
+--
+-- TOC entry 4883 (class 2604 OID 16807)
+-- Name: rol id_rol; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".rol ALTER COLUMN id_rol SET DEFAULT nextval('"ECOWARRIORS".rol_id_rol_seq'::regclass);
+
+
+--
+-- TOC entry 4884 (class 2604 OID 16808)
+-- Name: usuario id_usuario; Type: DEFAULT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".usuario ALTER COLUMN id_usuario SET DEFAULT nextval('"ECOWARRIORS".usuario_id_usuario_seq'::regclass);
+
+
+--
+-- TOC entry 5093 (class 0 OID 16675)
+-- Dependencies: 226
+-- Data for Name: contenedor; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".contenedor (id_contenedor, nombre, descripcion) FROM stdin;
+1	Azul	Residuos aprovechables
+2	Negro	Residuos no aprovechables
+3	Verde	Residuos organicos aprovechables
+4	Rojo	Residuos peligrosos
+\.
+
+
+--
+-- TOC entry 5095 (class 0 OID 16683)
+-- Dependencies: 228
+-- Data for Name: evaluacion; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".evaluacion (id_evaluacion, nombre, descripcion, puntaje_minimo, id_modulo) FROM stdin;
+1	Evaluacion Modulo Educativo	Evaluacion final del modulo educativo	60.00	1
+2	Evaluacion Clasificacion de Residuos	Evaluacion sobre clasificacion de residuos	60.00	2
+3	Evaluacion Cambio Climatico	Evaluacion sobre cambio climatico	60.00	3
+4	Evaluacion Recursos Naturales	Evaluacion sobre recursos naturales	60.00	4
+\.
+
+
+--
+-- TOC entry 5097 (class 0 OID 16694)
+-- Dependencies: 230
+-- Data for Name: leccion; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".leccion (id_leccion, titulo, contenido, orden, id_nivel) FROM stdin;
+1	Introduccion al medio ambiente	Conceptos basicos sobre el cuidado ambiental	1	1
+2	Habitos ambientales	Buenas practicas para proteger el medio ambiente	2	1
+3	Tipos de residuos	Identificacion de los diferentes tipos de residuos	1	3
+4	Clasificacion correcta	Aprender a clasificar los residuos	2	3
+5	Que es el cambio climatico	Conceptos basicos del cambio climatico	1	5
+6	Causas del cambio climatico	Principales causas del cambio climatico	2	5
+7	Recursos naturales	Introduccion a los recursos naturales	1	7
+8	Cuidado de los recursos	Uso responsable de los recursos naturales	2	7
+\.
+
+
+--
+-- TOC entry 5099 (class 0 OID 16704)
+-- Dependencies: 232
+-- Data for Name: modulo; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".modulo (id_modulo, nombre_modulo, descripcion, orden) FROM stdin;
+1	Modulo Educativo	Introduccion al cuidado del medio ambiente	1
+2	Clasificacion de Residuos	Aprendizaje sobre la clasificacion de residuos	2
+3	Cambio Climatico	Contenido sobre el cambio climatico	3
+4	Recursos Naturales	Cuidado y uso responsable de los recursos naturales	4
+\.
+
+
+--
+-- TOC entry 5101 (class 0 OID 16713)
+-- Dependencies: 234
+-- Data for Name: nivel; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".nivel (id_nivel, nombre_nivel, numero_nivel, id_modulo) FROM stdin;
+1	Nivel 1	1	1
+2	Nivel 2	2	1
+3	Nivel 1	1	2
+4	Nivel 2	2	2
+5	Nivel 1	1	3
+6	Nivel 2	2	3
+7	Nivel 1	1	4
+8	Nivel 2	2	4
+\.
+
+
+--
+-- TOC entry 5103 (class 0 OID 16723)
+-- Dependencies: 236
+-- Data for Name: progreso_leccion; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".progreso_leccion (id_progreso, id_usuario, id_leccion, estado, fecha_inicio, fecha_completado) FROM stdin;
+1	1	1	Completada	\N	\N
+\.
+
+
+--
+-- TOC entry 5105 (class 0 OID 16732)
+-- Dependencies: 238
+-- Data for Name: progreso_nivel; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".progreso_nivel (id_progreso, id_usuario, id_nivel, estado, fecha_inicio, fecha_completado) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5107 (class 0 OID 16741)
+-- Dependencies: 240
+-- Data for Name: residuo; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".residuo (id_residuo, nombre, descripcion, id_contenedor, id_leccion) FROM stdin;
+1	Botella plastica	Botella plastica limpia	1	3
+2	Papel	Papel limpio y seco	1	3
+3	Carton	Carton limpio	1	3
+4	Servilleta usada	Papel contaminado o usado	2	4
+5	Papel higienico	Residuo sanitario	2	4
+6	Cascara de banano	Residuo organico	3	4
+7	Restos de comida	Residuo organico	3	4
+\.
+
+
+--
+-- TOC entry 5109 (class 0 OID 16750)
+-- Dependencies: 242
+-- Data for Name: resultado_evaluacion; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".resultado_evaluacion (id_resultado, id_usuario, id_evaluacion, puntaje, fecha_presentacion) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5111 (class 0 OID 16761)
+-- Dependencies: 244
+-- Data for Name: reto_diario; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".reto_diario (id_reto, id_usuario, fecha, respuestas_correctas, respuestas_incorrectas, puntos_obtenidos, estado) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5113 (class 0 OID 16776)
+-- Dependencies: 246
+-- Data for Name: rol; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".rol (id_rol, nombre_rol, descripcion) FROM stdin;
+1	Usuario	Participa en los modulos educativos y retos diarios
+2	Administrador	Gestiona el contenido educativo del sistema
+\.
+
+
+--
+-- TOC entry 5115 (class 0 OID 16784)
+-- Dependencies: 248
+-- Data for Name: usuario; Type: TABLE DATA; Schema: ECOWARRIORS; Owner: postgres
+--
+
+COPY "ECOWARRIORS".usuario (id_usuario, nombre, correo, contrasena, puntos, fecha_registro, id_rol) FROM stdin;
+1	Maria Lopez	maria.lopez@gmail.com	Maria123456789	0	2026-10-19 16:13:27-05	\N
+2	Juan Perez	juan.perez@gmail.com	Juan1234567890	0	2026-10-19 16:13:27-05	\N
+3	Ana Garcia	ana.garcia@gmail.com	Ana1234567890	0	2026-10-19 16:13:27-05	\N
+4	Carlos Ruiz	carlos.ruiz@gmail.com	Carlos12345678	0	2026-10-19 16:13:27-05	\N
+5	Sofia Mendez	sofia.mendez@gmail.com	Sofia12345678	0	2026-10-19 16:13:27-05	\N
+\.
+
+
+--
+-- TOC entry 5134 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: contenedor_id_contenedor_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".contenedor_id_contenedor_seq', 4, true);
+
+
+--
+-- TOC entry 5135 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: evaluacion_id_evaluacion_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".evaluacion_id_evaluacion_seq', 4, true);
+
+
+--
+-- TOC entry 5136 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: leccion_id_leccion_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".leccion_id_leccion_seq', 8, true);
+
+
+--
+-- TOC entry 5137 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: modulo_id_modulo_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".modulo_id_modulo_seq', 4, true);
+
+
+--
+-- TOC entry 5138 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: nivel_id_nivel_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".nivel_id_nivel_seq', 8, true);
+
+
+--
+-- TOC entry 5139 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: progreso_leccion_id_progreso_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".progreso_leccion_id_progreso_seq', 1, true);
+
+
+--
+-- TOC entry 5140 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: progreso_nivel_id_progreso_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".progreso_nivel_id_progreso_seq', 1, false);
+
+
+--
+-- TOC entry 5141 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: residuo_id_residuo_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".residuo_id_residuo_seq', 7, true);
+
+
+--
+-- TOC entry 5142 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: resultado_evaluacion_id_resultado_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".resultado_evaluacion_id_resultado_seq', 1, false);
+
+
+--
+-- TOC entry 5143 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: reto_diario_id_reto_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".reto_diario_id_reto_seq', 1, false);
+
+
+--
+-- TOC entry 5144 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: rol_id_rol_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".rol_id_rol_seq', 2, true);
+
+
+--
+-- TOC entry 5145 (class 0 OID 0)
+-- Dependencies: 249
+-- Name: usuario_id_usuario_seq; Type: SEQUENCE SET; Schema: ECOWARRIORS; Owner: postgres
+--
+
+SELECT pg_catalog.setval('"ECOWARRIORS".usuario_id_usuario_seq', 5, true);
+
+
+--
+-- TOC entry 4888 (class 2606 OID 16810)
+-- Name: contenedor idx_16389_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".contenedor
+    ADD CONSTRAINT "idx_16389_PRIMARY" PRIMARY KEY (id_contenedor);
+
+
+--
+-- TOC entry 4891 (class 2606 OID 16812)
+-- Name: evaluacion idx_16398_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".evaluacion
+    ADD CONSTRAINT "idx_16398_PRIMARY" PRIMARY KEY (id_evaluacion);
+
+
+--
+-- TOC entry 4894 (class 2606 OID 16814)
+-- Name: leccion idx_16410_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".leccion
+    ADD CONSTRAINT "idx_16410_PRIMARY" PRIMARY KEY (id_leccion);
+
+
+--
+-- TOC entry 4897 (class 2606 OID 16816)
+-- Name: modulo idx_16421_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".modulo
+    ADD CONSTRAINT "idx_16421_PRIMARY" PRIMARY KEY (id_modulo);
+
+
+--
+-- TOC entry 4899 (class 2606 OID 16818)
+-- Name: nivel idx_16431_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".nivel
+    ADD CONSTRAINT "idx_16431_PRIMARY" PRIMARY KEY (id_nivel);
+
+
+--
+-- TOC entry 4902 (class 2606 OID 16820)
+-- Name: progreso_leccion idx_16450_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_leccion
+    ADD CONSTRAINT "idx_16450_PRIMARY" PRIMARY KEY (id_progreso);
+
+
+--
+-- TOC entry 4906 (class 2606 OID 16822)
+-- Name: progreso_nivel idx_16468_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_nivel
+    ADD CONSTRAINT "idx_16468_PRIMARY" PRIMARY KEY (id_progreso);
+
+
+--
+-- TOC entry 4910 (class 2606 OID 16824)
+-- Name: residuo idx_16478_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".residuo
+    ADD CONSTRAINT "idx_16478_PRIMARY" PRIMARY KEY (id_residuo);
+
+
+--
+-- TOC entry 4914 (class 2606 OID 16826)
+-- Name: resultado_evaluacion idx_16488_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".resultado_evaluacion
+    ADD CONSTRAINT "idx_16488_PRIMARY" PRIMARY KEY (id_resultado);
+
+
+--
+-- TOC entry 4918 (class 2606 OID 16828)
+-- Name: reto_diario idx_16506_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".reto_diario
+    ADD CONSTRAINT "idx_16506_PRIMARY" PRIMARY KEY (id_reto);
+
+
+--
+-- TOC entry 4921 (class 2606 OID 16830)
+-- Name: rol idx_16522_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".rol
+    ADD CONSTRAINT "idx_16522_PRIMARY" PRIMARY KEY (id_rol);
+
+
+--
+-- TOC entry 4924 (class 2606 OID 16832)
+-- Name: usuario idx_16531_PRIMARY; Type: CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".usuario
+    ADD CONSTRAINT "idx_16531_PRIMARY" PRIMARY KEY (id_usuario);
+
+
+--
+-- TOC entry 4889 (class 1259 OID 16833)
+-- Name: idx_16389_nombre; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16389_nombre ON "ECOWARRIORS".contenedor USING btree (nombre);
+
+
+--
+-- TOC entry 4892 (class 1259 OID 16834)
+-- Name: idx_16398_id_modulo; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16398_id_modulo ON "ECOWARRIORS".evaluacion USING btree (id_modulo);
+
+
+--
+-- TOC entry 4895 (class 1259 OID 16835)
+-- Name: idx_16410_id_nivel; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16410_id_nivel ON "ECOWARRIORS".leccion USING btree (id_nivel, orden);
+
+
+--
+-- TOC entry 4900 (class 1259 OID 16836)
+-- Name: idx_16431_id_modulo; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16431_id_modulo ON "ECOWARRIORS".nivel USING btree (id_modulo, numero_nivel);
+
+
+--
+-- TOC entry 4903 (class 1259 OID 16837)
+-- Name: idx_16450_id_leccion; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16450_id_leccion ON "ECOWARRIORS".progreso_leccion USING btree (id_leccion);
+
+
+--
+-- TOC entry 4904 (class 1259 OID 16838)
+-- Name: idx_16450_id_usuario; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16450_id_usuario ON "ECOWARRIORS".progreso_leccion USING btree (id_usuario, id_leccion);
+
+
+--
+-- TOC entry 4907 (class 1259 OID 16839)
+-- Name: idx_16468_id_nivel; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16468_id_nivel ON "ECOWARRIORS".progreso_nivel USING btree (id_nivel);
+
+
+--
+-- TOC entry 4908 (class 1259 OID 16840)
+-- Name: idx_16468_id_usuario; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16468_id_usuario ON "ECOWARRIORS".progreso_nivel USING btree (id_usuario, id_nivel);
+
+
+--
+-- TOC entry 4911 (class 1259 OID 16841)
+-- Name: idx_16478_fk_residuo_leccion; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16478_fk_residuo_leccion ON "ECOWARRIORS".residuo USING btree (id_leccion);
+
+
+--
+-- TOC entry 4912 (class 1259 OID 16842)
+-- Name: idx_16478_id_contenedor; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16478_id_contenedor ON "ECOWARRIORS".residuo USING btree (id_contenedor);
+
+
+--
+-- TOC entry 4915 (class 1259 OID 16843)
+-- Name: idx_16488_id_evaluacion; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16488_id_evaluacion ON "ECOWARRIORS".resultado_evaluacion USING btree (id_evaluacion);
+
+
+--
+-- TOC entry 4916 (class 1259 OID 16844)
+-- Name: idx_16488_id_usuario; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16488_id_usuario ON "ECOWARRIORS".resultado_evaluacion USING btree (id_usuario);
+
+
+--
+-- TOC entry 4919 (class 1259 OID 16845)
+-- Name: idx_16506_id_usuario; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16506_id_usuario ON "ECOWARRIORS".reto_diario USING btree (id_usuario, fecha);
+
+
+--
+-- TOC entry 4922 (class 1259 OID 16846)
+-- Name: idx_16522_nombre_rol; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16522_nombre_rol ON "ECOWARRIORS".rol USING btree (nombre_rol);
+
+
+--
+-- TOC entry 4925 (class 1259 OID 16847)
+-- Name: idx_16531_correo; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE UNIQUE INDEX idx_16531_correo ON "ECOWARRIORS".usuario USING btree (correo);
+
+
+--
+-- TOC entry 4926 (class 1259 OID 16848)
+-- Name: idx_16531_fk_usuario_rol; Type: INDEX; Schema: ECOWARRIORS; Owner: postgres
+--
+
+CREATE INDEX idx_16531_fk_usuario_rol ON "ECOWARRIORS".usuario USING btree (id_rol);
+
+
+--
+-- TOC entry 4927 (class 2606 OID 16849)
+-- Name: evaluacion evaluacion_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".evaluacion
+    ADD CONSTRAINT evaluacion_ibfk_1 FOREIGN KEY (id_modulo) REFERENCES "ECOWARRIORS".modulo(id_modulo);
+
+
+--
+-- TOC entry 4934 (class 2606 OID 16854)
+-- Name: residuo fk_residuo_leccion; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".residuo
+    ADD CONSTRAINT fk_residuo_leccion FOREIGN KEY (id_leccion) REFERENCES "ECOWARRIORS".leccion(id_leccion);
+
+
+--
+-- TOC entry 4939 (class 2606 OID 16859)
+-- Name: usuario fk_usuario_rol; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".usuario
+    ADD CONSTRAINT fk_usuario_rol FOREIGN KEY (id_rol) REFERENCES "ECOWARRIORS".rol(id_rol);
+
+
+--
+-- TOC entry 4928 (class 2606 OID 16864)
+-- Name: leccion leccion_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".leccion
+    ADD CONSTRAINT leccion_ibfk_1 FOREIGN KEY (id_nivel) REFERENCES "ECOWARRIORS".nivel(id_nivel);
+
+
+--
+-- TOC entry 4929 (class 2606 OID 16869)
+-- Name: nivel nivel_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".nivel
+    ADD CONSTRAINT nivel_ibfk_1 FOREIGN KEY (id_modulo) REFERENCES "ECOWARRIORS".modulo(id_modulo);
+
+
+--
+-- TOC entry 4930 (class 2606 OID 16874)
+-- Name: progreso_leccion progreso_leccion_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_leccion
+    ADD CONSTRAINT progreso_leccion_ibfk_1 FOREIGN KEY (id_usuario) REFERENCES "ECOWARRIORS".usuario(id_usuario);
+
+
+--
+-- TOC entry 4931 (class 2606 OID 16879)
+-- Name: progreso_leccion progreso_leccion_ibfk_2; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_leccion
+    ADD CONSTRAINT progreso_leccion_ibfk_2 FOREIGN KEY (id_leccion) REFERENCES "ECOWARRIORS".leccion(id_leccion);
+
+
+--
+-- TOC entry 4932 (class 2606 OID 16884)
+-- Name: progreso_nivel progreso_nivel_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_nivel
+    ADD CONSTRAINT progreso_nivel_ibfk_1 FOREIGN KEY (id_usuario) REFERENCES "ECOWARRIORS".usuario(id_usuario);
+
+
+--
+-- TOC entry 4933 (class 2606 OID 16889)
+-- Name: progreso_nivel progreso_nivel_ibfk_2; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".progreso_nivel
+    ADD CONSTRAINT progreso_nivel_ibfk_2 FOREIGN KEY (id_nivel) REFERENCES "ECOWARRIORS".nivel(id_nivel);
+
+
+--
+-- TOC entry 4935 (class 2606 OID 16894)
+-- Name: residuo residuo_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".residuo
+    ADD CONSTRAINT residuo_ibfk_1 FOREIGN KEY (id_contenedor) REFERENCES "ECOWARRIORS".contenedor(id_contenedor);
+
+
+--
+-- TOC entry 4936 (class 2606 OID 16899)
+-- Name: resultado_evaluacion resultado_evaluacion_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".resultado_evaluacion
+    ADD CONSTRAINT resultado_evaluacion_ibfk_1 FOREIGN KEY (id_usuario) REFERENCES "ECOWARRIORS".usuario(id_usuario);
+
+
+--
+-- TOC entry 4937 (class 2606 OID 16904)
+-- Name: resultado_evaluacion resultado_evaluacion_ibfk_2; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".resultado_evaluacion
+    ADD CONSTRAINT resultado_evaluacion_ibfk_2 FOREIGN KEY (id_evaluacion) REFERENCES "ECOWARRIORS".evaluacion(id_evaluacion);
+
+
+--
+-- TOC entry 4938 (class 2606 OID 16909)
+-- Name: reto_diario reto_diario_ibfk_1; Type: FK CONSTRAINT; Schema: ECOWARRIORS; Owner: postgres
+--
+
+ALTER TABLE ONLY "ECOWARRIORS".reto_diario
+    ADD CONSTRAINT reto_diario_ibfk_1 FOREIGN KEY (id_usuario) REFERENCES "ECOWARRIORS".usuario(id_usuario);
+
+
+-- Completed on 2026-11-29 22:00:34
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict XfVIN0eeUeuzeLwcq0qXrSJBmeTi0haFH2dXCWmntuvBDqaHoiSsKKb4lyhzlDb
+
